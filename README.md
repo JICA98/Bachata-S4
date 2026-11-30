@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 <h1 align="center">Bachata S4</h1>
 <p align="center">
-  <strong>Experimental PlayStation 4 emulation for ARM64 Android devices.</strong>
+  <strong>Experimental PlayStation 4 emulation for ARM64 Android and iOS devices.</strong>
   <br>
   Powered by <a href="https://github.com/shadps4-emu/shadPS4">shadPS4</a>,
   FEX, a managed Linux runtime, and Vulkan.
@@ -102,17 +102,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 ## 📰 Latest news
 
-- **Bachata S4 is now on iOS.** The iOS app is released on the App Store:
+- **Bachata S4 is on iOS.** Get it from the App Store:
   **[Download Bachata S4 Emulator for iOS](https://apps.apple.com/in/app/bachatas4-emulator/id6822708927)**.
-  Current App Store version: **1.0**; **1.0.1** is in App Review. Android builds remain
-  available on Google Play and GitHub Releases.
+  iOS builds are also published on [GitHub Releases](https://github.com/JICA98/Bachata-S4/releases)
+  under `jit-*` tags.
+- **Android builds** ship on Google Play and GitHub Releases. The badges above always show
+  the current Android and iOS versions.
+- **Compatibility reports are submitted from inside the app.** After playing, open the
+  session menu (PS button) to review and submit a community report with screenshots and logs.
 
 ---
 
 ## What is Bachata S4?
 
 Bachata S4 adapts the [shadPS4](https://github.com/shadps4-emu/shadPS4) emulator
-for modern ARM64 Android devices. It combines:
+for modern ARM64 Android devices, with an iOS app also available on the App Store. On
+Android it combines:
 
 - the **shadPS4 emulator core**;
 - **FEX-based x86-64 guest execution** on ARM64 hardware;
@@ -123,9 +128,9 @@ for modern ARM64 Android devices. It combines:
 - a mobile game library, per-game settings, touch controls, and physical-controller
   support.
 
-The Android frontend is located in [`android/BachataS4`](android/BachataS4).
-Runtime inputs and pinned upstream revisions are maintained under
-[`runtime/locks`](runtime/locks).
+Emulator core source, runtime inputs and pinned upstream revisions are maintained in
+[`zenithblue-oss/shadps4-arm64`](https://github.com/zenithblue-oss/shadps4-arm64)
+(see [`runtime/locks`](https://github.com/zenithblue-oss/shadps4-arm64/tree/main/runtime/locks)).
 
 ---
 
@@ -139,38 +144,51 @@ The live source of truth is the
 Structured report data, screenshots, and compressed logs are maintained separately in
 **[`JICA98/Bachata-S4-Compatibility`](https://github.com/JICA98/Bachata-S4-Compatibility)**.
 
-**Current snapshot: 9 tested games — 6 In-game · 1 Menus · 2 Boots**
+**Snapshot (30 Nov 2026): 126 tested games — 5 Playable · 76 In-game · 9 Menus · 13 Boots · 23 Nothing**
+<br>
+335 reports from 133 devices. Regional releases of one game (separate CUSA serials) count
+as one game. Live numbers are always on the [website](https://bachatas4.games/).
 
 <!-- compatibility-games-start -->
-| Screenshot | Game | Serial | Status | Latest recorded result | Compatibility / discussion |
-|---|---|---|---|---|---|
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA00900"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA00900/20260801T163245Z-v0-1-6-oneplus-13-snapdragon-8-elite-mesa-turnip-26-3-0-devel/screenshots/01.webp" alt="Bloodborne screenshot" width="160"></a> | **Bloodborne** | `CUSA00900` | 🟢 **In-game** | Reaches controllable gameplay in Hunter's Dream. Recorded Turnip test averaged 21.03 FPS, with 17–30 FPS observed during gameplay. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA00900) · [Issue #100](https://github.com/JICA98/Bachata-S4-Compatibility/issues/100) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA08692"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA08692/20260802T043608Z-v0-1-6-oneplus-13-snapdragon-8-elite-mesa-turnip-26-3-0-devel/screenshots/01.webp" alt="Dark Souls Remastered screenshot" width="160"></a> | **Dark Souls: Remastered** | `CUSA08692` | 🟢 **In-game** | Reaches controllable gameplay in Undead Asylum at roughly 24–30 FPS on the recorded Turnip configuration. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA08692) · [Issue #101](https://github.com/JICA98/Bachata-S4-Compatibility/issues/101) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA07023"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA07023/20260802T094302Z-v0-1-6-oneplus-13-snapdragon-8-elite-vortek-system-driver-0800-74/screenshots/01.webp" alt="Sonic Mania screenshot" width="160"></a> | **Sonic Mania** | `CUSA07023` | 🟢 **In-game** | Reaches Green Hill Zone Act 1 at ~60 FPS in the recorded Vortek test. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA07023) · [Issue #102](https://github.com/JICA98/Bachata-S4-Compatibility/issues/102) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA13801"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA13801/20260802T100912Z-v0-1-6-oneplus-13-snapdragon-8-elite-turnip-gen8-v2-26-2-0-devel/screenshots/01.webp" alt="Sekiro screenshot" width="160"></a> | **Sekiro: Shadows Die Twice** | `CUSA13801` | 🟢 **In-game** | Reaches controllable gameplay in the opening Ashina Reservoir area; recorded gameplay runs roughly 19–30 FPS with heavier dips. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA13801) · [Issue #103](https://github.com/JICA98/Bachata-S4-Compatibility/issues/103) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA10454"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA10454/20260814T102802Z-v0-1-8-oneplus-13-snapdragon-8-elite-turnip-gen8-v3-26-3-0-devel/screenshots/01.webp" alt="Dragon's Crown Pro screenshot" width="160"></a> | **Dragon's Crown Pro** | `CUSA10454` | 🟢 **In-game** | Reaches controllable dungeon gameplay at about 60 FPS in the recorded OnePlus 13 / Turnip gen8 v3 test. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA10454) · [Issue #106](https://github.com/JICA98/Bachata-S4-Compatibility/issues/106) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA01843"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA01843/20260814T104049Z-v0-1-8-oneplus-13-snapdragon-8-elite-turnip-gen8-v3-26-3-0-devel/screenshots/01.webp" alt="TMNT Mutants in Manhattan screenshot" width="160"></a> | **Teenage Mutant Ninja Turtles: Mutants in Manhattan** | `CUSA01843` | 🟢 **In-game** | Reaches controllable stage gameplay at a locked 30 FPS in the recorded OnePlus 13 / Turnip gen8 v3 test. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA01843) · [Issue #107](https://github.com/JICA98/Bachata-S4-Compatibility/issues/107) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA07399"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA07399/20260802T103831Z-v0-1-6-oneplus-13-snapdragon-8-elite-mesa-turnip-26-2-0-devel/screenshots/01.webp" alt="Crash Bandicoot N. Sane Trilogy screenshot" width="160"></a> | **Crash Bandicoot N. Sane Trilogy** | `CUSA07399` | 🟡 **Menus** | Reaches the title screen at about 30 FPS, but the recorded test could not advance to the main menu or gameplay. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA07399) · [Issue #104](https://github.com/JICA98/Bachata-S4-Compatibility/issues/104) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA03146"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA03146/20260802T114817Z-v0-1-6-oneplus-13-snapdragon-8-elite-mesa-turnip-26-2-0-devel/screenshots/01.webp" alt="Galak-Z screenshot" width="160"></a> | **Galak-Z** | `CUSA03146` | 🟠 **Boots** | Boots and renders frames, but remains on a dark boot frame and does not reach the title screen. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA03146) · [Issue #105](https://github.com/JICA98/Bachata-S4-Compatibility/issues/105) |
-| <a href="https://bachatas4.games/compatibility.html?game=CUSA17425"><img src="https://raw.githubusercontent.com/JICA98/Bachata-S4-Compatibility/main/assets/CUSA17425/20260814T110735Z-v0-1-8-oneplus-13-snapdragon-8-elite-turnip-gen8-v3-26-3-0-devel/screenshots/01.webp" alt="SnowRunner screenshot" width="160"></a> | **SnowRunner** | `CUSA17425` | 🟠 **Boots** | Reaches a rendered title screen at roughly 15–20 FPS, but the screen is static and does not respond to input; menus were not reached. | [Live report](https://bachatas4.games/compatibility.html?game=CUSA17425) · [Issue #108](https://github.com/JICA98/Bachata-S4-Compatibility/issues/108) |
+A selection of well-known titles that reach gameplay. Open a game for every report,
+device, driver and FPS measurement behind its status.
+
+| Screenshot | Game | Serial(s) | Status |
+|---|---|---|---|
+| <a href="https://bachatas4.games/games/CUSA01022/"><img src="https://bachatas4.games/evidence/assets/CUSA01022/s_6764b3ac60a4467499f2b065ba0250a9/screenshots/03.webp" alt="DmC Devil May Cry: Definitive Edition screenshot" width="160"></a> | **[DmC Devil May Cry™: Definitive Edition](https://bachatas4.games/games/CUSA01022/)** | `CUSA01022` | 🟢 **Playable** |
+| <a href="https://bachatas4.games/games/CUSA01410/"><img src="https://bachatas4.games/evidence/assets/CUSA01410/s_cb5dd3e87a2e4f12a39d2647ca073c36/screenshots/03.webp" alt="Transformers: Devastation screenshot" width="160"></a> | **[Transformers: Devastation](https://bachatas4.games/games/CUSA01410/)** | `CUSA01410` | 🟢 **Playable** |
+| <a href="https://bachatas4.games/games/CUSA00038/"><img src="https://bachatas4.games/evidence/assets/CUSA00038/20260906T092838Z-v0-2-1-oneplus-13-snapdragon-8-elite-turnip-gen8-v4-26-3-0-devel/screenshots/03.webp" alt="RESOGUN screenshot" width="160"></a> | **[RESOGUN™](https://bachatas4.games/games/CUSA00038/)** | `CUSA00038` | 🟢 **Playable** |
+| <a href="https://bachatas4.games/games/CUSA01073/"><img src="https://bachatas4.games/evidence/assets/CUSA01073/s_49afea01fe6a4cbc920ed4a273e01c43/screenshots/03.webp" alt="Ratchet & Clank: The Bouncer Weapon screenshot" width="160"></a> | **[Ratchet & Clank™: The Bouncer Weapon](https://bachatas4.games/games/CUSA01073/)** | `CUSA01073` | 🟢 **Playable** |
+| <a href="https://bachatas4.games/games/CUSA12781/"><img src="https://bachatas4.games/evidence/assets/CUSA12781/s_4e49dd5279b54e6191189c5e8d6f236e/screenshots/03.webp" alt="Fist of the North Star: Lost Paradise screenshot" width="160"></a> | **[Fist of the North Star: Lost Paradise](https://bachatas4.games/games/CUSA12781/)** | `CUSA12781` | 🟢 **Playable** |
+| <a href="https://bachatas4.games/games/CUSA00900/"><img src="https://bachatas4.games/evidence/assets/CUSA00900/s_09a69b9f35ff4bd28ec4d37c5cfc06ab/screenshots/03.webp" alt="Bloodborne screenshot" width="160"></a> | **[Bloodborne](https://bachatas4.games/games/CUSA00900/)** | `CUSA00900` · `CUSA03173` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA01715/"><img src="https://bachatas4.games/evidence/assets/CUSA01715/s_add2bd7e57984e1c9dcac149e13f6978/screenshots/03.webp" alt="God of War III Remastered screenshot" width="160"></a> | **[God of War III Remastered](https://bachatas4.games/games/CUSA01715/)** | `CUSA01715` · `CUSA01716` · `CUSA01740` · `CUSA01623` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA00552/"><img src="https://bachatas4.games/evidence/assets/CUSA00552/s_ade799b029e24abda28bc677afe6620f/screenshots/03.webp" alt="The Last of Us Remastered screenshot" width="160"></a> | **[The Last of Us Remastered](https://bachatas4.games/games/CUSA00552/)** | `CUSA00552` · `CUSA00556` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA02320/"><img src="https://bachatas4.games/evidence/assets/CUSA02320/s_04609e75b10c4d989421c22af474d221/screenshots/03.webp" alt="Uncharted: The Nathan Drake Collection screenshot" width="160"></a> | **[Uncharted: The Nathan Drake Collection™](https://bachatas4.games/games/CUSA02320/)** | `CUSA02320` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA00076/"><img src="https://bachatas4.games/evidence/assets/CUSA00076/s_e25db1385c974a9390ee08f115fc9b62/screenshots/03.webp" alt="The Order: 1886 screenshot" width="160"></a> | **[The Order: 1886](https://bachatas4.games/games/CUSA00076/)** | `CUSA00076` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA00223/"><img src="https://bachatas4.games/evidence/assets/CUSA00223/20260906T111720Z-v0-2-1-oneplus-13-snapdragon-8-elite-turnip-gen8-v4-26-3-0-devel/screenshots/03.webp" alt="inFAMOUS Second Son screenshot" width="160"></a> | **[inFAMOUS Second Son™](https://bachatas4.games/games/CUSA00223/)** | `CUSA00223` · `CUSA00004` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA08692/"><img src="https://bachatas4.games/evidence/assets/CUSA08692/20260802T043608Z-v0-1-6-oneplus-13-snapdragon-8-elite-mesa-turnip-26-3-0-devel/screenshots/02.webp" alt="Dark Souls: Remastered screenshot" width="160"></a> | **[Dark Souls: Remastered](https://bachatas4.games/games/CUSA08692/)** | `CUSA08692` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA00003/"><img src="https://bachatas4.games/evidence/assets/CUSA00003/s_2809b2f4da3e4eb88046bdb34a92e309/screenshots/03.webp" alt="DRIVECLUB screenshot" width="160"></a> | **[DRIVECLUB](https://bachatas4.games/games/CUSA00003/)** | `CUSA00003` · `CUSA00093` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA01130/"><img src="https://bachatas4.games/evidence/assets/CUSA01130/s_efc6b427f26e440f9858fddf7b480ce2/screenshots/03.webp" alt="Gravity Rush Remastered screenshot" width="160"></a> | **[Gravity Rush Remastered](https://bachatas4.games/games/CUSA01130/)** | `CUSA01130` · `CUSA01113` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA06638/"><img src="https://bachatas4.games/evidence/assets/CUSA06638/s_2a859d6c1bf14544a504aaf49643e6ab/screenshots/03.webp" alt="Persona 5 screenshot" width="160"></a> | **[Persona 5](https://bachatas4.games/games/CUSA06638/)** | `CUSA06638` | 🔵 **In-game** |
+| <a href="https://bachatas4.games/games/CUSA07010/"><img src="https://bachatas4.games/evidence/assets/CUSA07010/s_cc962fa9f76248ea80806202a4b1b3e5/screenshots/03.webp" alt="Sonic Mania screenshot" width="160"></a> | **[Sonic Mania](https://bachatas4.games/games/CUSA07010/)** | `CUSA07010` · `CUSA07023` | 🔵 **In-game** |
 <!-- compatibility-games-end -->
 
 > [!NOTE]
 > **In-game does not mean fully playable.** It means controllable gameplay was reached in
 > at least one recorded configuration. Completion, long-session stability, correct
-> rendering, audio, input, and performance may still have major problems. FPS values above
-> describe specific recorded tests and are not performance guarantees for other devices.
+> rendering, audio, input, and performance may still have major problems. A status describes
+> specific recorded tests and is not a guarantee for other devices.
 >
-> Click any thumbnail or **Live report** link to open the underlying compatibility page.
+> Click any thumbnail or title to open the game's compatibility page.
 
 <!-- compatibility-status-table-start -->
-| Status | Confirmed titles |
+| Status | Games (30 Nov 2026) |
 |---|---:|
-| `playable` | 0 |
-| `ingame` | 6 |
-| `menus` | 1 |
-| `boots` | 2 |
-| `nothing` | 0 |
+| `playable` | 5 |
+| `ingame` | 76 |
+| `menus` | 9 |
+| `boots` | 13 |
+| `nothing` | 23 |
 <!-- compatibility-status-table-end -->
 
 ### Status meanings
@@ -225,7 +243,7 @@ phone or driver must not be generalized to every Android device.
 
 ---
 
-## Requirements
+## Requirements (Android)
 
 | Item | Requirement |
 |---|---|
@@ -238,6 +256,10 @@ phone or driver must not be generalized to every Android device.
 
 Compatibility can differ substantially between devices that appear similar. Check reports
 from the same SoC, GPU generation, Android version, and driver family whenever possible.
+
+For iOS requirements, see the
+[App Store listing](https://apps.apple.com/in/app/bachatas4-emulator/id6822708927) and the
+notes of the latest `jit-*` release on GitHub.
 
 ---
 
@@ -252,7 +274,7 @@ continued development, device testing, and compatibility work.
 
 ### App Store (iOS)
 
-Bachata S4 is also available on iOS. Current App Store version: **1.0** (**1.0.1** is in App Review).
+Bachata S4 is also available on iOS.
 
 **[Install Bachata S4 Emulator from the App Store](https://apps.apple.com/in/app/bachatas4-emulator/id6822708927)**
 
@@ -260,6 +282,7 @@ Bachata S4 is also available on iOS. Current App Store version: **1.0** (**1.0.1
 
 Source-linked project builds, release notes, checksums, and downloadable artifacts are
 available under **[GitHub Releases](https://github.com/JICA98/Bachata-S4/releases)**.
+Android releases use `v*` tags; iOS releases use `jit-*` tags.
 
 > [!NOTE]
 > The GitHub download badge counts GitHub release assets only. It does not include Google
@@ -275,8 +298,9 @@ available under **[GitHub Releases](https://github.com/JICA98/Bachata-S4/release
 4. Import user-owned homebrew or a legally dumped title.
 5. Launch the title and allow initial shader or pipeline compilation to complete.
 6. Compare the result with the [live compatibility database](https://bachatas4.games/).
-7. When reporting a problem, include the Bachata S4 release, phone, Android version,
-   selected driver, reproduction steps, and sanitized session log.
+7. Share your result: open the session menu (PS button) to submit a compatibility report.
+   For app bugs, include the Bachata S4 release, phone, Android version, selected driver,
+   reproduction steps, and sanitized session log.
 
 Bachata S4 does not provide PS4 games, firmware, licenses, decryption keys, or copyrighted
 system files.
@@ -292,22 +316,22 @@ The exact driver name, version, build, and source must be recorded in compatibil
 reports. A filename, Vulkan API version, Android version, or GPU model is not a substitute
 for the actual Turnip version.
 
-See [`documents/android-building.md`](documents/android-building.md) for the maintained
-runtime and packaging rules.
+Runtime and packaging rules live with the source in
+[`zenithblue-oss/shadps4-arm64`](https://github.com/zenithblue-oss/shadps4-arm64).
 
 ---
 
 ## Compatibility data architecture
 
-The website frontend remains in this repository, while compatibility evidence is stored
-in the dedicated data repository:
+The website and its compatibility evidence live in two places:
 
 ```text
-JICA98/Bachata-S4
-├── compatibility-site/                  # Static frontend
-├── scripts/compatibility/               # Capture helper
-├── .agents/skills/bachata-compatibility/
-└── .github/workflows/compatibility-pages.yml
+JICA98/Bachata-S4 (gh-pages branch)
+├── compatibility-site/                  # Static frontend (pages, CSS, JS)
+├── scripts/
+│   ├── build_site.py                    # Builds the static site and data index
+│   └── site_audit.py                    # Checks the built site before deploy
+└── .github/workflows/deploy-site.yml    # Builds and deploys bachatas4.games
 
 JICA98/Bachata-S4-Compatibility
 ├── games/
@@ -315,38 +339,33 @@ JICA98/Bachata-S4-Compatibility
 │       ├── game.json                    # Stable title metadata
 │       └── reports/
 │           └── <immutable-report>.json  # One file per test
-├── assets/
-│   └── CUSAxxxxx/<report-id>/
-│       ├── screenshots/
-│       └── logs/
-└── scripts/
-    ├── validate.py
-    └── build_site_data.py
+└── assets/
+    └── CUSAxxxxx/<report-id>/
+        ├── screenshots/
+        └── logs/
 ```
 
-The homepage loads a compact generated index grouped by CUSA ID. Full history is loaded
-only when a user opens a title, preventing duplicate cards and keeping the site responsive
-as reports grow.
+Every CUSA serial gets its own page at `bachatas4.games/games/CUSAxxxxx/`. The home page
+shows regional releases of the same game as a single entry. The site is rebuilt on every
+change to the `gh-pages` branch and on a schedule, so new reports appear without manual
+deploys.
 
 ---
 
 ## Submit a compatibility report
 
-Use
-[`.agents/skills/bachata-compatibility/SKILL.md`](.agents/skills/bachata-compatibility/SKILL.md)
-for the complete agent workflow.
+The easiest way is from inside the app:
 
-The workflow:
+1. Install an official Bachata S4 build (Google Play or GitHub Releases).
+2. Play the game as far as it goes.
+3. Open the session menu (PS button) and choose **Submit compatibility report**.
+4. Review the status, notes, screenshots, and logs, then submit.
 
-1. Searches for or creates one canonical game issue in `JICA98/Bachata-S4`.
-2. Creates a dedicated branch and Git worktree for `Bachata-S4-Compatibility`.
-3. Selects the exact ADB device, Bachata release, and graphics driver.
-4. Launches the title and captures screenshots, logs, device data, and performance evidence.
-5. Adds a new immutable report without overwriting previous results.
-6. Shows the proposed report and screenshots to the tester.
-7. Publishes the compatibility pull request only after explicit tester confirmation.
-8. Updates the canonical main-repository issue and embeds representative screenshots in
-   the issue conversation.
+Submitted reports are moderated into
+[`JICA98/Bachata-S4-Compatibility`](https://github.com/JICA98/Bachata-S4-Compatibility) and
+appear on the website after the next rebuild. Manual, pull-request-based submissions are
+described in that repository's
+[contributing guide](https://github.com/JICA98/Bachata-S4-Compatibility/blob/main/CONTRIBUTING.md).
 
 A useful report includes:
 
@@ -365,34 +384,22 @@ A useful report includes:
 
 ## Build from source
 
-The open-source emulator client and ARM64 core are available from the
-[ARM64 client source](https://github.com/zenithblue-oss/shadps4-arm64). The
-high-level requirements and build flow below describe the Android build.
+The open-source emulator core and runtime are in
+[`zenithblue-oss/shadps4-arm64`](https://github.com/zenithblue-oss/shadps4-arm64).
+Build instructions and requirements are maintained there; this repository only publishes
+releases and compatibility information.
 
-Current high-level requirements include:
-
-- Linux or WSL2 x86-64
-- JDK 17+ and Node.js 20+
-- Android SDK platform/build-tools 37
-- Android NDK `30.0.14904198`
-- CMake `3.22.1`
-- Ninja
-- Debian/Ubuntu runtime build dependencies
-
-High-level build flow:
+The managed Linux runtime can be built and checked from that repository with:
 
 ```bash
 git submodule update --init --recursive --jobs 8
 runtime/scripts/build-runtime-debian.sh
 node runtime/tests/verify-runtime.mjs runtime/locks/components.lock.json
 node runtime/tests/verify-no-bundled-turnip.mjs runtime/build/rootfs
-
-cd android/BachataS4
-./gradlew clean test lintDebug assemblePlaystoreDebug
 ```
 
 Do not copy commands from old releases or third-party guides without checking the
-maintained Android build document.
+current instructions in the source repository.
 
 ---
 
@@ -415,18 +422,18 @@ kernel/HLE behavior, graphics, audio, input, runtime packaging, or Android integ
 
 ## Issues and contributions
 
-- **Game compatibility discussions and bugs:**
+- **App bugs and feature requests:**
   [github.com/JICA98/Bachata-S4/issues](https://github.com/JICA98/Bachata-S4/issues)
-- **Compatibility data and report pull requests:**
+- **Game compatibility discussions, data, and report pull requests:**
   [github.com/JICA98/Bachata-S4-Compatibility](https://github.com/JICA98/Bachata-S4-Compatibility)
-- **Android/runtime build guide:**
-  [`documents/android-building.md`](documents/android-building.md)
+- **Emulator core and runtime source:**
+  [zenithblue-oss/shadps4-arm64](https://github.com/zenithblue-oss/shadps4-arm64)
 - **Contributing guide:**
   [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - **Upstream emulator:**
   [shadps4-emu/shadPS4](https://github.com/shadps4-emu/shadPS4)
 
-Before opening a new game discussion, search for its exact CUSA ID. One canonical issue is
+Before opening a new game discussion in the compatibility repository, search for its exact CUSA ID. One canonical issue is
 used per game so that reports from different releases, phones, and drivers remain in one
 conversation.
 
@@ -456,8 +463,8 @@ testing targets, but no device guarantees compatibility.
 
 ### Where should Bachata S4 be downloaded?
 
-Google Play is the recommended supported installation. GitHub Releases provide
-source-linked project builds and checksums.
+On Android, Google Play is the recommended supported installation; GitHub Releases provide
+source-linked project builds and checksums. On iOS, use the App Store.
 
 ---
 
@@ -480,7 +487,7 @@ Use only software and content you have the legal right to run.
 - [FEX-Emu](https://github.com/FEX-Emu/FEX) developers and contributors — x86-64 guest
   execution
 - Winlator, Vortek, Box64, Mesa, Vulkan, GNU, and other runtime projects listed in
-  [`NOTICE.android-runtime.md`](NOTICE.android-runtime.md)
+  [`NOTICE.android-runtime.md`](https://github.com/zenithblue-oss/shadps4-arm64/blob/main/NOTICE.android-runtime.md)
 - Everyone submitting reproducible reports, screenshots, logs, fixes, and testing feedback
 
 ---
@@ -489,7 +496,7 @@ Use only software and content you have the legal right to run.
 
 Bachata S4 is licensed under
 [GPL-2.0-or-later](LICENSE). Third-party runtime components retain their respective
-licenses; see [`NOTICE.android-runtime.md`](NOTICE.android-runtime.md).
+licenses; see [`NOTICE.android-runtime.md`](https://github.com/zenithblue-oss/shadps4-arm64/blob/main/NOTICE.android-runtime.md).
 
 ---
 
