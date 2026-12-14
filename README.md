@@ -9,9 +9,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 <h1 align="center">Bachata S4</h1>
 <p align="center">
-  <strong>Experimental PlayStation 4 emulation for ARM64 Android and iOS devices.</strong>
+  <strong>Experimental PlayStation 4 and PlayStation 5 emulation for ARM64 devices.</strong>
   <br>
-  Powered by <a href="https://github.com/shadps4-emu/shadPS4">shadPS4</a>,
+  PS4 on Android and iOS · PS5 on Android (early)
+  <br>
+  Powered by <a href="https://github.com/shadps4-emu/shadPS4">shadPS4</a> for PS4,
+  the <a href="https://github.com/JICA98/bachata-s5-core">Bachata S5 core</a>
+  (based on <a href="https://github.com/KytyPS5/KytyPS5">KytyPS5</a>) for PS5,
   FEX, a managed Linux runtime, and Vulkan.
 </p>
 
@@ -102,6 +106,12 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 ## 📰 Latest news
 
+- **PlayStation 5 games on Android (early).** Since 0.2.8, Bachata S4 also runs PS5 games
+  through the [Bachata S5 core](https://github.com/JICA98/bachata-s5-core), our fork of
+  [KytyPS5 Plus](https://github.com/erickmendes22/KytyPS5Plus-Android). PS5 support is at a
+  very early stage: *Demon's Souls* (`PPSA01341`) reaches its first area at single-digit
+  frame rates on a Snapdragon 8 Gen 3 device. Expect crashes, wrong pictures and low
+  performance.
 - **Bachata S4 is on iOS.** Get it from the App Store:
   **[Download Bachata S4 Emulator for iOS](https://apps.apple.com/in/app/bachatas4-emulator/id6822708927)**.
   iOS builds are also published on [GitHub Releases](https://github.com/JICA98/Bachata-S4/releases)
@@ -115,11 +125,15 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 ## What is Bachata S4?
 
-Bachata S4 adapts the [shadPS4](https://github.com/shadps4-emu/shadPS4) emulator
-for modern ARM64 Android devices, with an iOS app also available on the App Store. On
+Bachata S4 is a PlayStation 4 and PlayStation 5 emulator for modern ARM64 devices. It
+adapts the [shadPS4](https://github.com/shadps4-emu/shadPS4) emulator for PS4 games and
+the [Bachata S5 core](https://github.com/JICA98/bachata-s5-core), a fork of
+[KytyPS5 Plus](https://github.com/erickmendes22/KytyPS5Plus-Android), for PS5 games. PS4
+games run on Android and iOS (App Store); PS5 games currently run on Android only. On
 Android it combines:
 
-- the **shadPS4 emulator core**;
+- the **shadPS4 emulator core** for PS4 titles;
+- the **Bachata S5 core** for PS5 titles (early, experimental);
 - **FEX-based x86-64 guest execution** on ARM64 hardware;
 - a reproducibly built, managed **Debian/glibc runtime**;
 - Android display, audio, input, and lifecycle integration;
@@ -148,6 +162,7 @@ Structured report data, screenshots, and compressed logs are maintained separate
 <br>
 335 reports from 133 devices. Regional releases of one game (separate CUSA serials) count
 as one game. Live numbers are always on the [website](https://bachatas4.games/).
+The database lists PS4 titles (CUSA serials); PS5 titles are not tracked there yet.
 
 <!-- compatibility-games-start -->
 A selection of well-known titles that reach gameplay. Open a game for every report,
@@ -207,8 +222,11 @@ device, driver and FPS measurement behind its status.
 
 ```mermaid
 flowchart LR
-    A["User-owned PS4 homebrew or legal dump"] --> B["Bachata S4 Android frontend"]
-    B --> C["shadPS4 emulator core"]
+    A["User-owned PS4/PS5 homebrew or legal dump"] --> B["Bachata S4 Android frontend"]
+    B --> C["shadPS4 emulator core (PS4)"]
+    B --> L["Bachata S5 core (PS5, early)"]
+    L --> D
+    L --> F
     C --> D["FEX x86-64 → ARM64 guest execution"]
     C --> E["Managed Debian / glibc runtime"]
     C --> F["Vulkan rendering"]
@@ -226,8 +244,9 @@ phone or driver must not be generalized to every Android device.
 
 ## Features
 
-- PS4 emulation frontend designed for **ARM64 Android**
+- PS4 and PS5 emulation frontend designed for **ARM64 Android**
 - shadPS4 core integrated with an Android-focused runtime
+- Early PS5 game support through the Bachata S5 core (KytyPS5-based)
 - FEX guest execution for x86-64 workloads
 - Vulkan rendering through system, Turnip, or selected custom drivers
 - Vortek-based Vulkan integration paths
@@ -252,7 +271,7 @@ phone or driver must not be generalized to every Android device.
 | Graphics | Vulkan-capable GPU and compatible driver |
 | Recommended hardware | Recent high-end Snapdragon/Adreno device |
 | Storage | Sufficient space for the app, runtime, shaders, and user-provided content |
-| Content | User-owned homebrew or legally dumped software only |
+| Content | User-owned PS4/PS5 homebrew or legally dumped software only |
 
 Compatibility can differ substantially between devices that appear similar. Check reports
 from the same SoC, GPU generation, Android version, and driver family whenever possible.
@@ -302,8 +321,8 @@ Android releases use `v*` tags; iOS releases use `jit-*` tags.
    For app bugs, include the Bachata S4 release, phone, Android version, selected driver,
    reproduction steps, and sanitized session log.
 
-Bachata S4 does not provide PS4 games, firmware, licenses, decryption keys, or copyrighted
-system files.
+Bachata S4 does not provide PS4 or PS5 games, firmware, licenses, decryption keys, or
+copyrighted system files.
 
 ---
 
@@ -405,7 +424,8 @@ current instructions in the source repository.
 
 ## Project status
 
-Bachata S4 is not a finished or universal PS4 emulator. A title may:
+Bachata S4 is not a finished or universal PS4 or PS5 emulator. PS5 support in particular is
+at an early stage. A title may:
 
 - fail before rendering;
 - reach only menus or partial gameplay;
@@ -430,8 +450,11 @@ kernel/HLE behavior, graphics, audio, input, runtime packaging, or Android integ
   [zenithblue-oss/shadps4-arm64](https://github.com/zenithblue-oss/shadps4-arm64)
 - **Contributing guide:**
   [`CONTRIBUTING.md`](CONTRIBUTING.md)
-- **Upstream emulator:**
-  [shadps4-emu/shadPS4](https://github.com/shadps4-emu/shadPS4)
+- **PS5 core source:**
+  [JICA98/bachata-s5-core](https://github.com/JICA98/bachata-s5-core)
+- **Upstream emulators:**
+  [shadps4-emu/shadPS4](https://github.com/shadps4-emu/shadPS4) (PS4) ·
+  [KytyPS5/KytyPS5](https://github.com/KytyPS5/KytyPS5) (PS5)
 
 Before opening a new game discussion in the compatibility repository, search for its exact CUSA ID. One canonical issue is
 used per game so that reports from different releases, phones, and drivers remain in one
@@ -441,7 +464,7 @@ conversation.
 
 ## FAQ
 
-### Does Bachata S4 include PS4 games?
+### Does Bachata S4 include PS4 or PS5 games?
 
 No. Bachata S4 includes no games or copyrighted console content. Users must provide
 software they legally own or open-source homebrew.
@@ -484,6 +507,13 @@ Use only software and content you have the legal right to run.
 
 - [shadPS4](https://github.com/shadps4-emu/shadPS4) developers and contributors —
   emulator core
+- [KytyPS5](https://github.com/KytyPS5/KytyPS5) and its
+  [contributors](https://github.com/KytyPS5/KytyPS5/graphs/contributors) — PS5 emulator core,
+  built on the original [Kyty](https://github.com/InoriRus/Kyty) by InoriRus
+- [KytyPS5-Android](https://github.com/tarek369/KytyPS5-Android) by tarek369 — Android port of
+  KytyPS5
+- [KytyPS5 Plus](https://github.com/erickmendes22/KytyPS5Plus-Android) by erickmendes22 — the
+  fork that our [Bachata S5 core](https://github.com/JICA98/bachata-s5-core) follows
 - [FEX-Emu](https://github.com/FEX-Emu/FEX) developers and contributors — x86-64 guest
   execution
 - Winlator, Vortek, Box64, Mesa, Vulkan, GNU, and other runtime projects listed in
@@ -495,7 +525,8 @@ Use only software and content you have the legal right to run.
 ## License
 
 Bachata S4 is licensed under
-[GPL-2.0-or-later](LICENSE). Third-party runtime components retain their respective
+[GPL-2.0-or-later](LICENSE). The PS5 core, [Bachata S5 core](https://github.com/JICA98/bachata-s5-core),
+is licensed under GPL-2.0-only. Third-party runtime components retain their respective
 licenses; see [`NOTICE.android-runtime.md`](https://github.com/zenithblue-oss/shadps4-arm64/blob/main/NOTICE.android-runtime.md).
 
 ---
@@ -518,7 +549,7 @@ If you find Bachata S4 useful and would like to support ongoing development, don
 ---
 
 <p align="center">
-  <strong>Help push PlayStation 4 emulation on Android forward.</strong>
+  <strong>Help push PlayStation 4 and PlayStation 5 emulation on mobile forward.</strong>
   <br>
   Install responsibly. Test carefully. Share evidence. Improve compatibility.
 </p>
